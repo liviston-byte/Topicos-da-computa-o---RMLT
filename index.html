@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <header class="header">
+     <header class="header">
         <h1>Minha Tasklist</h1>
         <p>Organize suas tarefas e acompanhe seu progresso.</p>
     </header>
@@ -18,6 +17,12 @@
 
         <section class="task-section">
             <h2>Minhas tarefas</h2>
+
+            <form id="form-tarefa">
+                <label for="nova-tarefa">Nova tarefa</label>
+                <input id="nova-tarefa" type="text" placeholder="Digite uma tarefa">
+                <button type="submit">Adicionar</button>
+            </form>
 
             <ul class="task-list">
 
@@ -41,7 +46,6 @@
         </section>
 
     </main>
-
     <footer class="footer">
         <p>&copy; 2026 - Minha Tasklist</p>
     </footer>
