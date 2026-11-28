@@ -7,16 +7,20 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header class="header">
         <h1>Minha Tasklist</h1>
         <p>Organize suas tarefas e acompanhe seu progresso.</p>
     </header>
 
     <main class="container">
-
         <section class="task-section">
             <h2>Minhas tarefas</h2>
+
+            <form id="form-tarefa">
+                <label for="nova-tarefa">Nova tarefa</label>
+                <input id="nova-tarefa" type="text" placeholder="Digite uma tarefa">
+                <button type="submit">Adicionar</button>
+            </form>
 
             <label for="filtro-status">Filtrar tarefas</label>
             <select id="filtro-status">
@@ -26,7 +30,6 @@
             </select>
 
             <ul class="task-list">
-
                 <li class="task">
                     <div class="task-info">
                         <h3>Estudar HTML e CSS</h3>
@@ -34,7 +37,6 @@
                     </div>
                     <span class="status pending">Pendente</span>
                 </li>
-
                 <li class="task">
                     <div class="task-info">
                         <h3>Desenvolver uma página web</h3>
@@ -42,16 +44,15 @@
                     </div>
                     <span class="status completed">Concluída</span>
                 </li>
-
             </ul>
         </section>
-
     </main>
 
     <footer class="footer">
         <p>&copy; 2026 - Minha Tasklist</p>
     </footer>
 
+    <script src="script.js"></script>
     <script src="filtro.js"></script>
 </body>
 </html>
