@@ -22,6 +22,19 @@ function adicionarTarefa(nome) {
     listaTarefas.appendChild(tarefa);
 }
 
+const chaveTarefas = "tasklist.tarefas";
+
+function carregarTarefas() {
+    const salvas = JSON.parse(localStorage.getItem(chaveTarefas) ?? "[]");
+    return Array.isArray(salvas) ? salvas.filter(nome => typeof nome === "string") : [];
+}
+
+try {
+    carregarTarefas().forEach(adicionarTarefa);
+} catch {
+    window.alert("Não foi possível carregar as tarefas salvas.");
+}
+
 const botao = formulario.querySelector("button");
 
 campoTarefa.addEventListener("input", function () {
@@ -36,6 +49,15 @@ formulario.addEventListener("submit", function (evento) {
     if (!nome) {
         campoTarefa.setCustomValidity("Digite o nome da tarefa.");
         campoTarefa.reportValidity();
+        return;
+    }
+
+    try {
+        const tarefas = carregarTarefas();
+        tarefas.push(nome);
+        localStorage.setItem(chaveTarefas, JSON.stringify(tarefas));
+    } catch {
+        window.alert("Não foi possível salvar. O texto continua no campo para tentar novamente.");
         return;
     }
 
