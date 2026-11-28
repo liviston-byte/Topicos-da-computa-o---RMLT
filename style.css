@@ -1,3 +1,4 @@
+/* Configurações gerais */
 * {
     margin: 0;
     padding: 0;
@@ -108,11 +109,35 @@ body {
     }
 }
 
+label[for="filtro-status"] {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+#filtro-status {
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.status {
+    display: inline-block;
+    border: 1px solid currentColor;
+    line-height: 1.25;
+}
+
+.task[hidden] {
+    display: none;
+}
+
 #form-tarefa {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
 #form-tarefa label {
@@ -130,11 +155,39 @@ body {
 }
 
 #form-tarefa button {
-    padding: 10px 16px;
+    padding: 12px 18px;
     border: 0;
     border-radius: 6px;
     background-color: #2563eb;
     color: white;
     font: inherit;
     cursor: pointer;
+}
+
+
+#form-tarefa button:disabled {
+    cursor: wait;
+}
+
+#form-tarefa button:disabled::before {
+    content: "";
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-right: 0.5em;
+    vertical-align: middle;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #form-tarefa button:disabled::before {
+        animation: none;
+    }
 }
