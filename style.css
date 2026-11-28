@@ -191,3 +191,45 @@ label[for="filtro-status"] {
         animation: none;
     }
 }
+
+#alternar-tema {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+body.tema-escuro {
+    color-scheme: dark;
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+.tema-escuro .header,
+.tema-escuro .task {
+    background: #1e293b;
+}
+
+.tema-escuro .task-info p {
+    color: #cbd5e1;
+}
+
+.tema-escuro #nova-tarefa,
+.tema-escuro #filtro-status {
+    background: #334155;
+    color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.tema-escuro #nova-tarefa::placeholder {
+    color: #cbd5e1;
+}
+
+.tema-escuro :focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
